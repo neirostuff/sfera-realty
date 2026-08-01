@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Сфера Недвижимости & Инвестиций | Челябинск — Превращаем метры в капитал</title>
+  <meta name="description" content="Агентство недвижимости широкого профиля в Челябинске. Покупка, продажа, инвестиции в недвижимость, ипотека и полное юридическое сопровождение сделок. Звоните: 8 (902) 896-20-15.">
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Leaflet Interactive Map Engine -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & THEME SYSTEM
+       ========================================================================== */
+    :root {
+      /* Light Theme (Default) */
+      --bg-primary: #F8FAFC;
+      --bg-secondary: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F1F5F9;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-subtle: #94A3B8;
+      
+      --accent: #D97706; /* Rich Amber Gold */
+      --accent-hover: #B45309;
+      --accent-light: rgba(217, 119, 6, 0.1);
+      --accent-glow: rgba(217, 119, 6, 0.25);
+
+      --success: #10B981;
+      --success-light: rgba(16, 185, 129, 0.1);
+      
+      --border-color: #E2E8F0;
+      --border-focus: #CBD5E1;
+      
+      --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.12);
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+      
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      --header-height: 80px;
+    }
+
+    [data-theme="dark"] {
+      /* Dark Graphite & Gold Theme */
+      --bg-primary: #0B0F19;
+      --bg-secondary: #111827;
+      --bg-card: #1E293B;
+      --bg-elevated: #334155;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-subtle: #64748B;
+      
+      --accent: #F59E0B;
+      --accent-hover: #D97706;
+      --accent-light: rgba(245, 158, 11, 0.15);
+      --accent-glow: rgba(245, 158, 11, 0.3);
+
+      --success: #34D399;
+      --success-light: rgba(52, 211, 153, 0.15);
+      
+      --border-color: #1F293D;
+      --border-focus: #334155;
+      
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 20px 35px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Reset & Base Elements */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden !important;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* Layout Utility */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-padding {
+      padding: 100px 0;
+    }
+
+    @media (max-width: 768px) {
+      .section-padding {
+        padding: 60px 0;
+      }
+    }
+
+    /* Typography & Visual Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .section-title {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto 48px auto;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--text-main) 30%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      outline: none;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--border-color);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Cards Setup */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      border-color: var(--border-focus);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    /* Fade-in Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       2. HEADER & NAVIGATION
+       ========================================================================== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background: rgba(248, 250, 252, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 100;
+      transition: var(--transition);
+    }
+
+    [data-theme="dark"] .header {
+      background: rgba(11, 15, 25, 0.85);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--accent-light);
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .logo-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .logo-subtitle {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .location-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+    }
+
+    .phone-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+
+    .phone-link:hover {
+      color: var(--accent);
+    }
+
+    /* Eye-Catching Winking Theme Switcher Animation */
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      transition: var(--transition);
+      position: relative;
+      animation: themeToggleWink 3.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .theme-toggle::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: inherit;
+      border: 2px solid var(--accent);
+      opacity: 0;
+      animation: themeToggleGlow 3.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+
+    @keyframes themeToggleWink {
+      0%, 75%, 100% { transform: scale(1) rotate(0deg); }
+      80% { transform: scale(1.18) rotate(-14deg); }
+      85% { transform: scale(1.22) rotate(14deg); }
+      90% { transform: scale(1.15) rotate(-8deg); }
+      95% { transform: scale(1.05) rotate(0deg); }
+    }
+
+    @keyframes themeToggleGlow {
+      0%, 75%, 100% { transform: scale(1); opacity: 0; }
+      82% { transform: scale(1.3); opacity: 0.6; }
+      90% { transform: scale(1.5); opacity: 0; }
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: scale(1.1);
+    }
+
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+
+    [data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+
+    .hamburger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+    }
+
+    @media (max-width: 992px) {
+      .nav-links, .location-badge, .header-phone-btn {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* Mobile Offcanvas Drawer */
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      max-width: 320px;
+      height: 100vh;
+      background: var(--bg-secondary);
+      box-shadow: var(--shadow-lg);
+      z-index: 200;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: right 0.3s ease-in-out;
+    }
+
+    .mobile-drawer.active {
+      right: 0;
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 199;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .drawer-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .drawer-close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .drawer-nav a {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .drawer-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding-top: calc(var(--header-height) + 60px);
+      padding-bottom: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-glow {
+      position: absolute;
+      top: -10%;
+      right: -10%;
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, rgba(0,0,0,0) 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-content h1 {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 32px;
+      }
+    }
+
+    .hero-lead {
+      font-size: 19px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .hero-features {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .hero-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .hero-feature-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--success-light);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .hero-card-header {
+      margin-bottom: 24px;
+    }
+
+    .hero-card-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hero-card-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Stats Grid */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    /* ==========================================================================
+       4. SERVICES SECTION
+       ========================================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 28px;
+    }
+
+    .service-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--accent-light);
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .service-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .service-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .service-list li {
+      font-size: 14px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .service-list li::before {
+      content: "•";
+      color: var(--accent);
+      font-size: 18px;
+    }
+
+    /* ==========================================================================
+       5. QUIZ / CALCULATOR SECTION
+       ========================================================================== */
+    .calc-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (max-width: 768px) {
+      .calc-container {
+        padding: 24px;
+      }
+    }
+
+    .calc-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 16px;
+    }
+
+    .calc-tab {
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .calc-tab.active {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    @media (max-width: 992px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .range-group {
+      margin-bottom: 24px;
+    }
+
+    .range-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .range-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .range-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-elevated);
+      border-radius: 3px;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    .calc-result-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .result-item {
+      margin-bottom: 20px;
+    }
+
+    .result-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .result-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .result-subvalue {
+      font-size: 14px;
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       6. CATALOG / DIRECTIONS SECTION
+       ========================================================================== */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .catalog-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 240px;
+      transition: var(--transition);
+    }
+
+    .catalog-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .catalog-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .catalog-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .catalog-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       7. PROCESS SECTION
+       ========================================================================== */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      position: relative;
+    }
+
+    .process-step {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .step-number {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--accent);
+      opacity: 0.4;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       8. FAQ ACCORDION
+       ========================================================================== */
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 20px 24px;
+      background: none;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .faq-icon {
+      transition: transform 0.3s ease;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      padding: 0 24px;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 250px;
+      padding: 0 24px 20px 24px;
+    }
+
+    /* ==========================================================================
+       9. CONTACTS & FOOTER
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    @media (max-width: 992px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-light);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-text-title {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .contact-text-val {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    /* Map Mock Placeholder */
+    .map-box {
+      width: 100%;
+      height: 220px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.15;
+      background-image: radial-gradient(var(--text-main) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .map-badge {
+      position: relative;
+      z-index: 2;
+      background: var(--bg-card);
+      padding: 12px 20px;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 40px 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    /* Floating Chat Widget */
+    .chat-widget {
+      position: fixed;
+      bottom: 90px;
+      right: 24px;
+      z-index: 150;
+    }
+
+    .chat-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      box-shadow: 0 8px 24px var(--accent-glow);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .chat-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* Mobile Bottom Navigation Bar (<768px) */
+    .mobile-sticky-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      z-index: 180;
+      padding: 8px 16px;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-sticky-bar {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .chat-widget {
+        bottom: 80px;
+      }
+    }
+
+    /* Modal Dialog */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(6px);
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 480px;
+      padding: 36px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      transform: scale(0.95);
+      transition: var(--transition);
+    }
+
+    .modal.active .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== -->
+  <header class="header">
+    <div class="container header-inner">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="logo" aria-label="Сфера Недвижимости Челябинск">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">Сфера Недвижимости</span>
+          <span class="logo-subtitle">Инвестиции &bull; Челябинск</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <ul class="nav-links">
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#calculator">Калькулятор</a></li>
+        <li><a href="#catalog">Направления</a></li>
+        <li><a href="#process">Этапы работы</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+
+      <!-- Action Buttons & Badges -->
+      <div class="header-actions">
+        <div class="location-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          г.&nbsp;Челябинск
+        </div>
+
+        <a href="tel:89028962015" class="phone-link header-phone">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span class="nowrap">8 (902) 896-20-15</span>
+        </a>
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" id="themeToggleBtn" title="Переключить тему" aria-label="Сменить тему">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="btn btn-primary header-phone-btn" onclick="openModal('callback')">Заказать звонок</button>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="hamburger" id="hamburgerBtn" aria-label="Меню">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Offcanvas Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="mobile-drawer" id="mobileDrawer">
+    <div>
+      <div class="drawer-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            </svg>
+          </div>
+          <span class="logo-title">Сфера</span>
+        </div>
+        <button class="drawer-close" id="drawerCloseBtn" aria-label="Закрыть меню">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <ul class="drawer-nav">
+        <li><a href="#services" onclick="closeDrawer()">Услуги</a></li>
+        <li><a href="#calculator" onclick="closeDrawer()">Калькулятор</a></li>
+        <li><a href="#catalog" onclick="closeDrawer()">Направления</a></li>
+        <li><a href="#process" onclick="closeDrawer()">Этапы работы</a></li>
+        <li><a href="#faq" onclick="closeDrawer()">FAQ</a></li>
+        <li><a href="#contacts" onclick="closeDrawer()">Контакты</a></li>
+      </ul>
+    </div>
+    <div class="drawer-footer">
+      <a href="tel:89028962015" class="phone-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+        8 (902) 896-20-15
+      </a>
+      <button class="btn btn-primary btn-full" onclick="closeDrawer(); openModal('callback')">Заказать консультацию</button>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       HERO SECTION
+       ========================================================================== -->
+  <section class="hero">
+    <div class="hero-bg-glow"></div>
+    <div class="container hero-grid">
+      
+      <div class="hero-content fade-in">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Агентство недвижимости широкого профиля &bull; Челябинск
+        </div>
+
+        <h1>
+          Недвижимость и&nbsp;инвестиции в&nbsp;Челябинске&nbsp;— <span class="text-gradient">превращаем метры в&nbsp;капитал</span>
+        </h1>
+
+        <p class="hero-lead">
+          Полное экспертное сопровождение сделок купли-продажи, подбор доходных объектов для инвестиций, одобрение ипотеки и&nbsp;защита юридической чистоты под ключ.
+        </p>
+
+        <div class="hero-features">
+          <div class="hero-feature-item">
+            <div class="hero-feature-icon">✓</div>
+            <span>100% безопасные взаиморасчеты и&nbsp;полная юридическая ответственность</span>
+          </div>
+          <div class="hero-feature-item">
+            <div class="hero-feature-icon">✓</div>
+            <span>Подбор новостроек и&nbsp;инвест-объектов без комиссии для покупателя</span>
+          </div>
+          <div class="hero-feature-item">
+            <div class="hero-feature-icon">✓</div>
+            <span>Сопровождение сделок от&nbsp;первой консультации до&nbsp;получения ключей</span>
+          </div>
+        </div>
+
+        <div class="hero-buttons">
+          <a href="#calculator" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+              <line x1="8" y1="6" x2="16" y2="6"></line>
+              <line x1="16" y1="14" x2="16" y2="18"></line>
+              <path d="M16 10h.01"></path>
+              <path d="M12 10h.01"></path>
+              <path d="M8 10h.01"></path>
+              <path d="M12 14h.01"></path>
+              <path d="M8 14h.01"></path>
+              <path d="M12 18h.01"></path>
+              <path d="M8 18h.01"></path>
+            </svg>
+            Рассчитать ипотеку и&nbsp;доход
+          </a>
+          <button class="btn btn-secondary" onclick="openModal('consultation')">
+            Получить консультацию
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-value">100%</span>
+            <span class="stat-label">Сопровождение под ключ</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">0&#8381;</span>
+            <span class="stat-label">Скрытых комиссий</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">15+</span>
+            <span class="stat-label">Банков-партнеров</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Lead Form Card -->
+      <div class="hero-card fade-in">
+        <div class="hero-card-header">
+          <h3 class="hero-card-title">Быстрый подбор недвижимости</h3>
+          <p class="hero-card-desc">Оставьте заявку и&nbsp;получите подборку лучших объектов Челябинска за&nbsp;15&nbsp;минут</p>
+        </div>
+
+        <form id="heroForm" onsubmit="handleFormSubmit(event, 'Подбор недвижимости')">
+          <div class="form-group">
+            <label class="form-label">Тип сделки / Цель</label>
+            <select class="form-select" required>
+              <option value="Покупка квартиры">Покупка квартиры (новостройка / вторичка)</option>
+              <option value="Инвестиции">Инвестиции в недвижимость (доход)</option>
+              <option value="Продажа">Продажа своего объекта</option>
+              <option value="Ипотека">Одобрение ипотеки</option>
+              <option value="Коммерция">Коммерческая недвижимость</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Ваш контактный телефон</label>
+            <input type="tel" class="form-input phone-mask" placeholder="+7 (900) 000-00-00" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            Получить подборку объектов
+          </button>
+
+          <p style="font-size: 11px; color: var(--text-subtle); margin-top: 12px; text-align: center;">
+            Нажимая кнопку, вы даете согласие на обработку персональных данных.
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SERVICES SECTION
+       ========================================================================== -->
+  <section class="section-padding" id="services" style="background: var(--bg-secondary);">
+    <div class="container">
+      
+      <div class="text-center fade-in">
+        <div class="badge">Услуги агентства</div>
+        <h2 class="section-title">Комплексные решения в&nbsp;сфере недвижимости</h2>
+        <p class="section-subtitle">
+          Мы помогаем решить любую задачу с&nbsp;недвижимостью в&nbsp;Челябинске&nbsp;— от&nbsp;выгодного приобретения первого жилья до&nbsp;формирования высокодоходного инвестиционного портфеля.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        
+        <!-- Service 1 -->
+        <div class="card service-card fade-in">
+          <div>
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              </svg>
+            </div>
+            <h3 class="service-title">Покупка и&nbsp;продажа жилья</h3>
+            <p class="service-desc">
+              Подбор квартир в&nbsp;новостройках и&nbsp;на&nbsp;вторичном рынке Челябинска. Быстрая продажа объекта по&nbsp;максимальной рыночной стоимости.
+            </p>
+            <ul class="service-list">
+              <li>Поиск по эксклюзивным базам</li>
+              <li>Проверка рыночной оценки</li>
+              <li>Подготовка объекта к продаже</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline btn-full" onclick="openModal('service', 'Покупка и продажа')">Заказать услугу</button>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="card service-card fade-in">
+          <div>
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="1" x2="12" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </div>
+            <h3 class="service-title">Инвестиции в&nbsp;недвижимость</h3>
+            <p class="service-desc">
+              Формирование стратегии прироста капитала и&nbsp;пассивного дохода. Подбор ликвидных метров с&nbsp;высоким потенциалом роста цены.
+            </p>
+            <ul class="service-list">
+              <li>Стратегии перепродажи и аренды</li>
+              <li>Расчет ROI и окупаемости</li>
+              <li>Управление объектами</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline btn-full" onclick="openModal('service', 'Инвестиции')">Получить инвест-план</button>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="card service-card fade-in">
+          <div>
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3 class="service-title">Юридическое сопровождение</h3>
+            <p class="service-desc">
+              Полная защита ваших интересов и&nbsp;финансов. Тщательная аудиторская проверка истории объекта и&nbsp;собственников.
+            </p>
+            <ul class="service-list">
+              <li>Проверка обременений и арестов</li>
+              <li>Составление договоров под ключ</li>
+              <li>Безопасные взаиморасчеты</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline btn-full" onclick="openModal('service', 'Юридическая проверка')">Проверить объект</button>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="card service-card fade-in">
+          <div>
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+            </div>
+            <h3 class="service-title">Ипотечный брокеридж</h3>
+            <p class="service-desc">
+              Помощь в&nbsp;одобрении ипотеки даже в&nbsp;сложных ситуациях. Подбор льготных, семейных и&nbsp;субсидированных программ.
+            </p>
+            <ul class="service-list">
+              <li>Работа с ведущими банками</li>
+              <li>Подача одного пакета документов</li>
+              <li>Скидки к процентной ставке</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline btn-full" onclick="openModal('service', 'Ипотека')">Одобрить ипотеку</button>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="card service-card fade-in">
+          <div>
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                <path d="M9 22v-4h6v4"></path>
+                <path d="M8 6h.01"></path>
+                <path d="M16 6h.01"></path>
+                <path d="M12 6h.01"></path>
+                <path d="M12 10h.01"></path>
+                <path d="M12 14h.01"></path>
+                <path d="M16 10h.01"></path>
+                <path d="M16 14h.01"></path>
+                <path d="M8 10h.01"></path>
+                <path d="M8 14h.01"></path>
+              </svg>
+            </div>
+            <h3 class="service-title">Коммерческая недвижимость</h3>
+            <p class="service-desc">
+              Продажа, покупка и&nbsp;аренда торговых помещений, офисов и&nbsp;складов в&nbsp;перспективных локациях Челябинска.
+            </p>
+            <ul class="service-list">
+              <li>Анализ пешеходного трафика</li>
+              <li>Подбор готового арендного бизнеса</li>
+              <li>Оценка доходности помещений</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline btn-full" onclick="openModal('service', 'Коммерция')"> Подобрать коммерцию</button>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="card service-card fade-in">
+          <div>
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <h3 class="service-title">Загородная недвижимость</h3>
+            <p class="service-desc">
+              Подбор и&nbsp;продажа коттеджей, таунхаусов и&nbsp;земельных участков в&nbsp;экологически чистых пригородах Челябинска.
+            </p>
+            <ul class="service-list">
+              <li>Проверка коммуникаций и категорий земли</li>
+              <li>Сопровождение ИЖС строительства</li>
+              <li>Подбор поселков с инфраструктурой</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline btn-full" onclick="openModal('service', 'Загородная недвижимость')">Подобрать дом</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       QUIZ / CALCULATOR SECTION
+       ========================================================================== -->
+  <section class="section-padding" id="calculator">
+    <div class="container">
+      
+      <div class="text-center fade-in">
+        <div class="badge">Онлайн расчёт</div>
+        <h2 class="section-title">Калькулятор ипотеки и&nbsp;инвестиций</h2>
+        <p class="section-subtitle">
+          Рассчитайте ежемесячный платёж по&nbsp;ипотеке или оцените потенциальную доходность от&nbsp;инвестиций в&nbsp;метры Челябинска.
+        </p>
+      </div>
+
+      <div class="calc-container fade-in">
+        <div class="calc-tabs">
+          <button class="calc-tab active" id="tabMortgage" onclick="switchCalcTab('mortgage')">Ипотечный калькулятор</button>
+          <button class="calc-tab" id="tabInvest" onclick="switchCalcTab('invest')">Инвестиционный расчет</button>
+        </div>
+
+        <div class="calc-grid">
+          
+          <!-- Controls Panel -->
+          <div>
+            <div class="range-group">
+              <div class="range-header">
+                <span class="range-title">Стоимость объекта</span>
+                <span class="range-value" id="valPrice">5 000 000 &#8381;</span>
+              </div>
+              <input type="range" id="inputPrice" min="1500000" max="25000000" step="100000" value="5000000" oninput="updateCalculator()">
+            </div>
+
+            <div class="range-group" id="groupInitial">
+              <div class="range-header">
+                <span class="range-title">Первоначальный взнос</span>
+                <span class="range-value" id="valInitial">1 000 000 &#8381; (20%)</span>
+              </div>
+              <input type="range" id="inputInitial" min="15" max="80" step="5" value="20" oninput="updateCalculator()">
+            </div>
+
+            <div class="range-group" id="groupTerm">
+              <div class="range-header">
+                <span class="range-title">Срок кредита</span>
+                <span class="range-value" id="valTerm">20 лет</span>
+              </div>
+              <input type="range" id="inputTerm" min="3" max="30" step="1" value="20" oninput="updateCalculator()">
+            </div>
+
+            <div class="range-group" id="groupRate">
+              <div class="range-header">
+                <span class="range-title">Процентная ставка</span>
+                <span class="range-value" id="valRate">6.0 %</span>
+              </div>
+              <input type="range" id="inputRate" min="4.0" max="22.0" step="0.5" value="6.0" oninput="updateCalculator()">
+            </div>
+          </div>
+
+          <!-- Output Panel -->
+          <div class="calc-result-box">
+            <div>
+              <div class="result-item">
+                <div class="result-label" id="lblMainResult">Ежемесячный платёж</div>
+                <div class="result-value" id="resMainValue">28 653 &#8381;/мес</div>
+              </div>
+
+              <div class="result-item">
+                <div class="result-label" id="lblSubResult">Необходимый официальный доход</div>
+                <div class="result-subvalue" id="resSubValue">от 47 755 &#8381;</div>
+              </div>
+
+              <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 24px;" id="calcNote">
+                *Расчёт является предварительным. Подберем индивидуальные условия по программам субсидирования.
+              </p>
+            </div>
+
+            <button class="btn btn-primary btn-full" onclick="openModal('calc_result')">
+              Оставить заявку с этими параметрами
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CATALOG / DIRECTIONS SECTION
+       ========================================================================== -->
+  <section class="section-padding" id="catalog" style="background: var(--bg-secondary);">
+    <div class="container">
+      
+      <div class="text-center fade-in">
+        <div class="badge">Направления рынка</div>
+        <h2 class="section-title">Каталог решений по&nbsp;недвижимости</h2>
+        <p class="section-subtitle">
+          Подбираем ликвидные варианты во&nbsp;всех районах Челябинска с&nbsp;учетом транспортной доступности, инфраструктуры и&nbsp;перспектив развития.
+        </p>
+      </div>
+
+      <div class="catalog-grid">
+        
+        <div class="catalog-card fade-in">
+          <div>
+            <div class="catalog-tag">Новостройки</div>
+            <h3 class="catalog-title">Квартиры от застройщиков</h3>
+            <p class="catalog-desc">Льготная и семейная ипотека, траншевая ипотека, субсидированные ставки без переплат.</p>
+          </div>
+          <button class="btn btn-secondary btn-full" style="margin-top: 20px;" onclick="openModal('catalog', 'Новостройки')">Посмотреть варианты</button>
+        </div>
+
+        <div class="catalog-card fade-in">
+          <div>
+            <div class="catalog-tag">Инвестиции</div>
+            <h3 class="catalog-title">Готовый арендный бизнес</h3>
+            <p class="catalog-desc">Объекты с действующими арендаторами и гарантированным ежемесячным пассивным доходом.</p>
+          </div>
+          <button class="btn btn-secondary btn-full" style="margin-top: 20px;" onclick="openModal('catalog', 'Готовый бизнес')">Запросить инвест-каталог</button>
+        </div>
+
+        <div class="catalog-card fade-in">
+          <div>
+            <div class="catalog-tag">Вторичный рынок</div>
+            <h3 class="catalog-title">Проверенная вторичка</h3>
+            <p class="catalog-desc">Готовое к заселению жилье с чистой юридической историей и возможностью торга.</p>
+          </div>
+          <button class="btn btn-secondary btn-full" style="margin-top: 20px;" onclick="openModal('catalog', 'Вторичное жилье')">Подобрать квартиру</button>
+        </div>
+
+        <div class="catalog-card fade-in">
+          <div>
+            <div class="catalog-tag">Коммерция</div>
+            <h3 class="catalog-title">Торговые & Офисные блоки</h3>
+            <p class="catalog-desc">Первая линия, высокий пешеходный трафик, открытые планировки и коммуникации.</p>
+          </div>
+          <button class="btn btn-secondary btn-full" style="margin-top: 20px;" onclick="openModal('catalog', 'Коммерция')"> Узнать детали</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       PROCESS SECTION
+       ========================================================================== -->
+  <section class="section-padding" id="process">
+    <div class="container">
+      
+      <div class="text-center fade-in">
+        <div class="badge">Схема взаимодействия</div>
+        <h2 class="section-title">5 шагов к&nbsp;безопасной и&nbsp;выгодной сделке</h2>
+        <p class="section-subtitle">
+          Мы полностью берем на&nbsp;себя рутину, юридическую проверку и&nbsp;переговоры, экономя ваше время и&nbsp;деньги.
+        </p>
+      </div>
+
+      <div class="process-grid">
+        
+        <div class="process-step fade-in">
+          <div class="step-number">01</div>
+          <h3 class="step-title">Консультация</h3>
+          <p class="step-desc">Выясняем ваши задачи, финансовые ориентиры и требования к объекту или инвестициям.</p>
+        </div>
+
+        <div class="process-step fade-in">
+          <div class="step-number">02</div>
+          <h3 class="step-title">Подбор вариантов</h3>
+          <p class="step-desc">Формируем персональную подборку ликвидных объектов с учетом рынка Челябинска.</p>
+        </div>
+
+        <div class="process-step fade-in">
+          <div class="step-number">03</div>
+          <h3 class="step-title">Юридический аудит</h3>
+          <p class="step-desc">Проверяем собственников, история права, обременения и риски потенциальной сделки.</p>
+        </div>
+
+        <div class="process-step fade-in">
+          <div class="step-number">04</div>
+          <h3 class="step-title">Проведение сделки</h3>
+          <p class="step-desc">Согласовываем безопасные взаиморасчеты (аккредитив, эскроу) и подписываем документы.</p>
+        </div>
+
+        <div class="process-step fade-in">
+          <div class="step-number">05</div>
+          <h3 class="step-title">Ключи и документы</h3>
+          <p class="step-desc">Приемка объекта, подписание акта приема-передачи и получение документов из Росреестра.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FAQ ACCORDION
+       ========================================================================== -->
+  <section class="section-padding" id="faq" style="background: var(--bg-secondary);">
+    <div class="container">
+      
+      <div class="text-center fade-in">
+        <div class="badge">Частые вопросы</div>
+        <h2 class="section-title">Ответы на&nbsp;популярные вопросы</h2>
+        <p class="section-subtitle">
+          Всё, что важно знать о&nbsp;работе с&nbsp;агентством недвижимости и&nbsp;инвестициях в&nbsp;Челябинске.
+        </p>
+      </div>
+
+      <div class="faq-list fade-in">
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Сколько стоят услуги агентства при покупке новостройки?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            Подбор и сопровождение покупки квартиры в новостройках Челябинска для вас абсолютно бесплатны! Нашу работу оплачивает застройщик по официальным партнерским соглашениям, при этом стоимость квартиры для вас остается строго такой же, как на официальном сайте застройщика.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Как проверяется юридическая чистота вторичного жилья?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            Наш юридический отдел проводит комплексную проверку: запрашиваем архивные выписки из Росреестра, проверяем дееспособность продавцов, наличие судопроизводств, банкротства, долгов по ЖКХ, отсутствие зарегистрированных лиц и риски применения материнского капитала без выделения долей.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Какая реальная доходность от инвестиций в недвижимость Челябинска?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            В зависимости от выбранной стратегии (долгосрочная аренда, посуточная сдача, покупка на котловане с целью перепродажи), доходность составляет от 10% до 25% годовых с учетом прироста стоимости самого квадратного метра.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Можете ли вы помочь с ипотекой при отсутствии официального дохода?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            Да, мы сотрудничаем с более чем 15 ведущими банками-партнерами и помогаем подавать заявки по программам по двум документам (паспорт и SNILS/ИНН), а также правильно формировать анкету клиента для получения положительного решения.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CONTACTS SECTION
+       ========================================================================== -->
+  <section class="section-padding" id="contacts">
+    <div class="container">
+      
+      <div class="text-center fade-in">
+        <div class="badge">Контакты</div>
+        <h2 class="section-title">Свяжитесь с&nbsp;нами прямо сейчас</h2>
+        <p class="section-subtitle">
+          Готовы ответить на&nbsp;любые вопросы по&nbsp;недвижимости и&nbsp;инвестициям в&nbsp;Челябинске.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        
+        <div class="contact-info fade-in">
+          
+          <div class="card contact-item">
+            <div class="contact-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-text-title">Телефон эксперта (прямой звонок)</div>
+              <a href="tel:89028962015" class="contact-text-val nowrap">8 (902) 896-20-15</a>
+            </div>
+          </div>
+
+          <div class="card contact-item">
+            <div class="contact-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-text-title">Локация работы</div>
+              <div class="contact-text-val">г.&nbsp;Челябинск и&nbsp;Челябинская область</div>
+            </div>
+          </div>
+
+          <div class="card contact-item">
+            <div class="contact-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-text-title">Режим работы</div>
+              <div class="contact-text-val">Ежедневно: с 09:00 до 21:00</div>
+            </div>
+          </div>
+
+          <!-- Interactive Leaflet Map Container -->
+          <div class="map-box fade-in" style="padding: 0; overflow: hidden; position: relative; min-height: 320px; border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+            <div id="interactiveMap" style="width: 100%; height: 100%; min-height: 320px; z-index: 1;"></div>
+          </div>
+
+        </div>
+
+        <!-- Contact Form -->
+        <div class="card fade-in">
+          <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;">Оставить заявку на&nbsp;консультацию</h3>
+          <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px;">
+            Заполните форму и&nbsp;эксперт по&nbsp;недвижимости перезвонит вам в&nbsp;течение 5&nbsp;минут.
+          </p>
+
+          <form id="contactForm" onsubmit="handleFormSubmit(event, 'Контакты')">
+            <div class="form-group">
+              <label class="form-label">Ваше имя</label>
+              <input type="text" class="form-input" placeholder="Иван" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Ваш номер телефона</label>
+              <input type="tel" class="form-input phone-mask" placeholder="+7 (900) 000-00-00" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Комментарий или вопрос (необязательно)</label>
+              <textarea class="form-input" rows="3" placeholder="Что вас интересует? (например: покупка новостройки, продажа 2-к квартиры)"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              Заказать звонок специалиста
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Сфера Недвижимости & Инвестиций</strong> &bull; Челябинск
+      </div>
+      <div>
+        Телефон: <a href="tel:89028962015" class="nowrap" style="font-weight: 700; color: var(--text-main);">8 (902) 896-20-15</a>
+      </div>
+      <div>
+        &copy; <span id="currentYear"></span> Все права защищены.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Chat Widget -->
+  <div class="chat-widget">
+    <button class="chat-btn" onclick="openModal('chat')" aria-label="Онлайн консультант">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Bottom Bar (<768px) -->
+  <div class="mobile-sticky-bar">
+    <a href="tel:89028962015" class="btn btn-primary" style="flex: 1;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+      </svg>
+      Позвонить
+    </a>
+    <button class="btn btn-secondary" style="flex: 1;" onclick="openModal('callback')">
+      Заказать звонок
+    </button>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL POPUP
+       ========================================================================== -->
+  <div class="modal" id="modalPopup">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()" aria-label="Закрыть модальное окно">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div id="modalFormContainer">
+        <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;" id="modalTitle">Заказать консультацию</h3>
+        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px;" id="modalDesc">
+          Оставьте номер телефона, и&nbsp;эксперт Агентства Недвижимости свяжется с&nbsp;вами.
+        </p>
+
+        <form id="modalForm" onsubmit="handleFormSubmit(event, 'Модальное окно')">
+          <div class="form-group">
+            <label class="form-label">Ваш телефон</label>
+            <input type="tel" class="form-input phone-mask" placeholder="+7 (900) 000-00-00" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            Жду звонка
+          </button>
+        </form>
+      </div>
+
+      <div id="modalSuccessContainer" style="display: none; text-align: center; padding: 20px 0;">
+        <div style="width: 56px; height: 56px; background: var(--success-light); color: var(--success); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px auto;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;">Спасибо за заявку!</h3>
+        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">
+          Специалист уже обрабатывает ваше обращение и перезвонит вам по номеру <br><strong>8 (902) 896-20-15</strong>.
+        </p>
+        <button class="btn btn-secondary btn-full" onclick="closeModal()">Закрыть</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       VANILLA JAVASCRIPT LOGIC
+       ========================================================================== -->
+  <script>
+    // 1. Current Year
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // 2. Dark/Light Theme Switcher
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const htmlEl = document.documentElement;
+
+    const savedTheme = localStorage.getItem('sfera_theme') || 'light';
+    htmlEl.setAttribute('data-theme', savedTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = htmlEl.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      htmlEl.setAttribute('data-theme', newTheme);
+      localStorage.setItem('sfera_theme', newTheme);
+    });
+
+    // 3. Mobile Offcanvas Drawer Logic
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const drawerOverlay = document.getElementById('drawerOverlay');
+
+    function openDrawer() {
+      mobileDrawer.classList.add('active');
+      drawerOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      mobileDrawer.classList.remove('active');
+      drawerOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    hamburgerBtn.addEventListener('click', openDrawer);
+    drawerCloseBtn.addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', closeDrawer);
+
+    // 4. Scroll Animation Observer
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // 5. Quiz & Mortgage / Investment Calculator
+    let currentCalcTab = 'mortgage';
+
+    function switchCalcTab(tab) {
+      currentCalcTab = tab;
+      document.getElementById('tabMortgage').classList.toggle('active', tab === 'mortgage');
+      document.getElementById('tabInvest').classList.toggle('active', tab === 'invest');
+
+      const groupInitial = document.getElementById('groupInitial');
+      const groupTerm = document.getElementById('groupTerm');
+      const groupRate = document.getElementById('groupRate');
+
+      const lblMain = document.getElementById('lblMainResult');
+      const lblSub = document.getElementById('lblSubResult');
+
+      if (tab === 'mortgage') {
+        groupInitial.style.display = 'block';
+        groupTerm.style.display = 'block';
+        groupRate.style.display = 'block';
+        lblMain.textContent = 'Ежемесячный платёж';
+        lblSub.textContent = 'Необходимый официальный доход';
+      } else {
+        groupInitial.style.display = 'block';
+        groupTerm.style.display = 'none';
+        groupRate.style.display = 'none';
+        lblMain.textContent = 'Ожидаемый годовой доход';
+        lblSub.textContent = 'Окупаемость инвестиций';
+      }
+      updateCalculator();
+    }
+
+    function updateCalculator() {
+      const price = parseInt(document.getElementById('inputPrice').value);
+      const initialPercent = parseInt(document.getElementById('inputInitial').value);
+      const termYears = parseInt(document.getElementById('inputTerm').value);
+      const rate = parseFloat(document.getElementById('inputRate').value);
+
+      const initialVal = price * (initialPercent / 100);
+      
+      document.getElementById('valPrice').textContent = price.toLocaleString('ru-RU') + ' \u20BD';
+      document.getElementById('valInitial').textContent = `${initialVal.toLocaleString('ru-RU')} \u20BD (${initialPercent}%)`;
+      document.getElementById('valTerm').textContent = `${termYears} лет`;
+      document.getElementById('valRate').textContent = `${rate.toFixed(1)} %`;
+
+      if (currentCalcTab === 'mortgage') {
+        const loanAmount = price - initialVal;
+        const monthlyRate = rate / 12 / 100;
+        const totalMonths = termYears * 12;
+        
+        let monthlyPayment = 0;
+        if (loanAmount > 0) {
+          monthlyPayment = loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) / (Math.pow(1 + monthlyRate, totalMonths) - 1);
+        }
+
+        const requiredIncome = monthlyPayment * 1.6;
+
+        document.getElementById('resMainValue').textContent = Math.round(monthlyPayment).toLocaleString('ru-RU') + ' \u20BD/мес';
+        document.getElementById('resSubValue').textContent = 'от ' + Math.round(requiredIncome).toLocaleString('ru-RU') + ' \u20BD';
+      } else {
+        // Investment Mode
+        const annualReturn = price * 0.11; // 11% average yield
+        const paybackYears = (price / annualReturn).toFixed(1);
+
+        document.getElementById('resMainValue').textContent = Math.round(annualReturn).toLocaleString('ru-RU') + ' \u20BD/год';
+        document.getElementById('resSubValue').textContent = `~ ${paybackYears} лет (чистый доход)`;
+      }
+    }
+
+    // Initialize Calc
+    updateCalculator();
+
+    // 6. FAQ Accordion Toggle
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const isActive = item.classList.contains('active');
+      
+      document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+
+      if (!isActive) {
+        item.classList.add('active');
+      }
+    }
+
+    // 7. Modal Control
+    const modalPopup = document.getElementById('modalPopup');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const formContainer = document.getElementById('modalFormContainer');
+    const successContainer = document.getElementById('modalSuccessContainer');
+
+    function openModal(type, extra = '') {
+      formContainer.style.display = 'block';
+      successContainer.style.display = 'none';
+
+      if (type === 'callback') {
+        modalTitle.textContent = 'Заказать обратный звонок';
+        modalDesc.textContent = 'Оставьте номер, и мы перезвоним в течение 5 минут.';
+      } else if (type === 'service') {
+        modalTitle.textContent = `Заявка: ${extra}`;
+        modalDesc.textContent = 'Специалист проконсультирует вас по услуге и стоимости.';
+      } else if (type === 'catalog') {
+        modalTitle.textContent = `Подбор: ${extra}`;
+        modalDesc.textContent = 'Отправим актуальный каталог объектов в Челябинске на WhatsApp / Telegram.';
+      } else if (type === 'calc_result') {
+        modalTitle.textContent = 'Заявка по расчету калькулятора';
+        modalDesc.textContent = 'Зафиксируем для вас расчетные условия и подберем банковские программы.';
+      } else if (type === 'chat') {
+        modalTitle.textContent = 'Онлайн-консультант';
+        modalDesc.textContent = 'Задайте любой вопрос эксперту агентства недвижимости.';
+      } else {
+        modalTitle.textContent = 'Получить консультацию';
+        modalDesc.textContent = 'Оставьте контактные данные для связи.';
+      }
+
+      modalPopup.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modalPopup.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    modalPopup.addEventListener('click', (e) => {
+      if (e.target === modalPopup) {
+        closeModal();
+      }
+    });
+
+    // 8. Form Submission Simulation & Phone Input Format
+    function handleFormSubmit(e, formName) {
+      e.preventDefault();
+      
+      if (modalPopup.classList.contains('active')) {
+        formContainer.style.display = 'none';
+        successContainer.style.display = 'block';
+      } else {
+        openModal('callback');
+        formContainer.style.display = 'none';
+        successContainer.style.display = 'block';
+      }
+    }
+
+    // Phone Auto Formatting Helper
+    document.querySelectorAll('.phone-mask').forEach(input => {
+      input.addEventListener('input', (e) => {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.startsWith('7') || value.startsWith('8')) {
+          value = value.substring(1);
+        }
+        if (value.length > 10) value = value.substring(0, 10);
+
+        let formatted = '+7 ';
+        if (value.length > 0) formatted += '(' + value.substring(0, 3);
+        if (value.length >= 3) formatted += ') ' + value.substring(3, 6);
+        if (value.length >= 6) formatted += '-' + value.substring(6, 8);
+        if (value.length >= 8) formatted += '-' + value.substring(8, 10);
+
+        e.target.value = value.length === 0 ? '' : formatted;
+      });
+    });
+
+    // 9. Leaflet Interactive Map Engine (г. Челябинск)
+    document.addEventListener('DOMContentLoaded', function() {
+      const mapContainer = document.getElementById('interactiveMap');
+      if (mapContainer && typeof L !== 'undefined') {
+        const lat = 55.1644;
+        const lng = 61.4368;
+        const map = L.map('interactiveMap', {
+          center: [lat, lng],
+          zoom: 13,
+          scrollWheelZoom: false
+        });
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+
+        const customPin = L.divIcon({
+          className: 'custom-map-pin',
+          html: `<div style="background:var(--accent); width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; box-shadow:0 6px 16px rgba(0,0,0,0.3); border:2px solid #fff;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>`,
+          iconSize: [38, 38],
+          iconAnchor: [19, 38],
+          popupAnchor: [0, -38]
+        });
+
+        L.marker([lat, lng], { icon: customPin }).addTo(map)
+          .bindPopup('<div style="text-align:center; font-family:Inter,sans-serif; padding:4px;"><b>Сфера Недвижимости & Инвестиций</b><br>г.&nbsp;Челябинск<br><small style="color:#666;">8 (902) 896-20-15</small></div>')
+          .openPopup();
+      }
+    });
+  </script>
+</body>
+</html>
